@@ -1,0 +1,520 @@
+/**
+ * ArcadeNexus - Responsive Breakpoints & Device Adaptations
+ * Desktop, Laptop, Tablet, Smartphone & Touch Screen Optimizations
+ */
+
+/* ==========================================================================
+   Laptops & Medium Desktops (max-width: 1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .hero-glass-card {
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .hero-headline {
+    font-size: 2.3rem;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Tablets (max-width: 991px)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .site-header {
+    height: 64px;
+  }
+
+  .header-center-tools {
+    max-width: 280px;
+    margin: 0 0.5rem;
+  }
+
+  .device-indicator-pill {
+    display: none;
+  }
+
+  .hero-glass-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-featured-box {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .modal-window {
+    height: 96vh;
+    height: 96dvh;
+    max-width: 98%;
+  }
+
+  .controls-hint-row {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Tablets, iPads & Touch Devices ("Desktop Site" on mobile too)
+   ========================================================================== */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  .game-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+
+  .modal-window {
+    width: 100%;
+    width: 100dvw;
+    max-width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    animation: none;
+  }
+
+  .modal-header {
+    padding: max(0.5rem, env(safe-area-inset-top)) max(0.85rem, env(safe-area-inset-right)) 0.5rem max(0.85rem, env(safe-area-inset-left));
+    gap: 0.5rem;
+  }
+
+  .modal-device-toggles {
+    display: none !important;
+  }
+
+  .modal-footer-guide {
+    display: none !important;
+  }
+
+  .modal-body {
+    padding: 0.2rem max(0.2rem, env(safe-area-inset-right)) max(0.2rem, env(safe-area-inset-bottom)) max(0.2rem, env(safe-area-inset-left));
+  }
+
+  .game-hud-bar {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .modal-stage-frame.mode-desktop,
+  .modal-stage-frame.mode-tablet,
+  .modal-stage-frame.mode-mobile {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .modal-stage-frame.mode-mobile::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Smartphones & Mobile Devices (max-width: 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    padding-bottom: 70px; /* Space for bottom nav */
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .site-header {
+    height: 58px;
+  }
+
+  .header-center-tools {
+    display: none; /* Accessible via mobile search button */
+  }
+
+  .header-right-tools {
+    gap: 0.45rem;
+  }
+
+  .theme-selector-box {
+    max-width: 138px;
+    padding: 0.25rem 0.4rem;
+  }
+
+  .theme-selector-box select {
+    max-width: 104px;
+    font-size: 0.74rem;
+    padding-right: 0.1rem;
+  }
+
+  #nav-fav-btn {
+    display: none; /* Available in mobile bottom navigation bar */
+  }
+
+  .nav-counter-btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .brand-title {
+    font-size: 1.2rem;
+  }
+
+  .brand-badge {
+    white-space: nowrap;
+    font-size: 0.58rem;
+  }
+
+  .brand-logo-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .hero-section {
+    padding: 1.5rem 0 1.5rem;
+  }
+
+  .hero-glass-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-left-col,
+  .hero-right-col {
+    min-width: 0;
+  }
+
+  .hero-headline {
+    font-size: 1.85rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-subhead {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .hero-cta-group button {
+    width: 100%;
+  }
+
+  .hero-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    padding-top: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 1.25rem;
+  }
+
+  .catalog-toolbar-section {
+    top: 58px;
+    padding: 0.75rem 0;
+  }
+
+  .controls-secondary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  /* Modal Mobile Adaptations */
+  .modal-body {
+    padding: 0;
+  }
+
+  .stage-specs-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .stage-watermark h3 {
+    font-size: 1.4rem;
+  }
+
+  .stage-icon-halo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-header {
+    padding: max(0.45rem, env(safe-area-inset-top)) max(0.65rem, env(safe-area-inset-right)) 0.45rem max(0.65rem, env(safe-area-inset-left));
+    gap: 0.4rem;
+    min-height: 50px;
+  }
+
+  .modal-body {
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+
+  .modal-sub-meta {
+    display: none;
+  }
+
+  .modal-game-heading {
+    font-size: 0.96rem;
+  }
+
+  #modal-guide-btn span:last-child {
+    display: none;
+  }
+
+  #modal-guide-btn {
+    padding: 0 8px !important;
+  }
+
+  #modal-fullscreen-btn {
+    display: flex;
+  }
+
+  #modal-fullscreen-btn.is-fullscreen-active {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: rgba(249, 115, 22, 0.5);
+    color: #ea580c;
+  }
+
+  .game-hud-bar {
+    padding: 5px 10px;
+    gap: 4px 10px;
+  }
+
+  .hud-label {
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+
+  .hud-val {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 520px) {
+  .modal-header {
+    padding: 0.35rem 0.75rem;
+    min-height: 42px;
+  }
+
+  .modal-sub-meta {
+    display: none;
+  }
+
+  .modal-footer-guide {
+    display: none !important;
+  }
+
+  .modal-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+
+  #modal-guide-btn {
+    width: auto !important;
+    padding: 0 10px !important;
+  }
+
+  .game-hud-bar {
+    padding: 4px 10px;
+    gap: 4px 10px;
+  }
+
+  .hud-label {
+    font-size: 8.5px;
+  }
+
+  .hud-val {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-badge {
+    display: none;
+  }
+
+  .theme-selector-box {
+    max-width: 116px;
+  }
+
+  .theme-selector-box select {
+    max-width: 84px;
+  }
+
+  #nav-stats-btn span:nth-child(2) {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Small Mobile Screens (max-width: 380px)
+   ========================================================================== */
+@media (max-width: 380px) {
+  .hero-headline {
+    font-size: 1.6rem;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .filter-chip {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   Touch Devices Specific Improvements
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  /* Prevent hover stickiness on mobile */
+  .game-card:hover {
+    transform: none;
+  }
+
+  .btn-primary:hover, .btn-secondary:hover {
+    transform: none;
+  }
+
+  /* Increase tap target sizes */
+  .card-play-btn, .card-favorite-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .modal-icon-btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  .gamepad-key,
+  .gamepad-action-btn,
+  .rb-touch-btn {
+    min-width: 48px !important;
+    min-height: 48px !important;
+    touch-action: none !important;
+  }
+
+  .filter-chip {
+    padding: 0.6rem 1.1rem;
+  }
+}
+
+/* ==========================================================================
+   Mobile-Only Auto-Fullscreen Experience (toggled via .kozo-mobile-fullscreen)
+   Desktop remains 100% unchanged.
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) and (max-width: 767px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 767px) {
+  .game-modal-backdrop.active:not(.kozo-mobile-fullscreen) {
+    padding: 8px;
+  }
+
+  .game-modal-backdrop.active:not(.kozo-mobile-fullscreen) .modal-window {
+    width: calc(100dvw - 16px);
+    max-width: calc(100dvw - 16px);
+    height: 88dvh;
+    max-height: 88dvh;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  #modal-fullscreen-btn {
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+
+.game-modal-backdrop.active.kozo-mobile-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  background: #000000;
+}
+
+.game-modal-backdrop.active.kozo-mobile-fullscreen .modal-window {
+  width: 100%;
+  width: 100dvw;
+  max-width: 100dvw;
+  height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: none;
+}
+
+.game-modal-backdrop.active.kozo-mobile-fullscreen .modal-header {
+  padding: max(0.32rem, env(safe-area-inset-top)) max(0.65rem, env(safe-area-inset-right)) 0.32rem max(0.65rem, env(safe-area-inset-left));
+  min-height: 44px;
+}
+
+.game-modal-backdrop.active.kozo-mobile-fullscreen .modal-footer-guide {
+  display: none !important;
+}
+
+.game-modal-backdrop.active.kozo-mobile-fullscreen .modal-body {
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}

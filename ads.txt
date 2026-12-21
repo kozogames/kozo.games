@@ -1,0 +1,4 @@
+# KOZO Games (كوزو جيمز) — Google AdSense ads.txt
+# This file is intentionally left blank of live publisher IDs until Google AdSense approval.
+# قم بلصق سطر ناشر Google AdSense الرسمي الخاص بك هنا لاحقاً بالصيغة التالية:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
