@@ -38,6 +38,8 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:image" content="https://kozogames.github.io/kozo.games/assets/og-image.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff8c00">
 
 </head>
 <body>
@@ -584,6 +586,46 @@
   <script src="js/modules/cookie-consent.js"></script>
   <!-- 6. Main App Orchestrator -->
   <script src="js/app.js"></script>
+<!-- زر تثبيت الموقع على الشاشة الرئيسية -->
+<button id="installBtn" style="display:none; position:fixed; bottom:18px; left:18px; z-index:9999; background:linear-gradient(135deg,#ff9800,#ff5722); color:#fff; border:none; border-radius:25px; padding:10px 16px; font-size:14px; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.25); cursor:pointer;">
+  📲 تثبيت KOZO
+</button>
+
+<script>
+  // تسجيل Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  // للأندرويد والكمبيوتر (Chrome / Edge)
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') installBtn.style.display = 'none';
+      deferredPrompt = null;
+    } else {
+      // للآيفون (Safari)
+      alert('لتثبيت KOZO على الآيفون: اضغط على زر المشاركة (Share) بالأسفل ثم اختر "إضافة إلى الشاشة الرئيسية".');
+    }
+  });
+
+  // إظهار الزر لمستخدمي الآيفون إذا لم يكن الموقع مثبتاً
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+  if (isIOS && !isStandalone) {
+    installBtn.style.display = 'block';
+  }
+</script>
 
 </body>
 </html>
