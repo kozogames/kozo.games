@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="orange-sunrise">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LHQE9KD8T7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LHQE9KD8T7');
-</script>
-
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHQE9KD8T7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-LHQE9KD8T7');
+  </script>
   <title>KOZO Games (كوزو جيمز) — 21 Free Online HTML5 Browser Games</title>
   <meta name="description" content="KOZO Games (كوزو جيمز) — منصة ألعاب متصفح مجانية بدون تثبيت تضم 21 لعبة ممتعة لجميع الأعمار مثل Quantum Memory و3D Harvest Valley وRed Ball وWater Color Sort وClassic Sudoku. Free instant HTML5 browser games for all devices.">
   <meta name="keywords" content="KOZO Games, كوزو جيمز, ألعاب متصفح مجانية, ألعاب أونلاين بدون تحميل, HTML5 games, Quantum Memory, 3D Harvest Valley, Water Color Sort, Classic Sudoku, Tower Stacker">
@@ -28,19 +26,22 @@
   <meta name="twitter:title" content="KOZO Games — 21 Free HTML5 Games">
   <meta name="twitter:description" content="Instant free browser games for all ages on Desktop, Tablet & Mobile.">
   
-  <!-- Favicon SVG -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f97316'><polygon points='5 3 19 12 5 21 5 3'/></svg>">
+  <!-- Favicon & PWA Home Screen Manifest -->
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f97316">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KOZO Games">
+  <meta property="og:image" content="assets/icons/kozo-banner.png">
+  <meta name="twitter:image" content="assets/icons/kozo-banner.png">
 
   <!-- Modular Stylesheets (Separated Cleanly by Concerns) -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-<meta property="og:image" content="https://kozogames.github.io/kozo.games/assets/og-image.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff8c00">
-
 </head>
 <body>
 
@@ -98,6 +99,16 @@
             <option value="clean-light">Clean Light</option>
           </select>
         </div>
+
+        <!-- Install Site / Add to Home Screen Button -->
+        <button class="nav-counter-btn install-app-btn" id="nav-install-btn" type="button" title="تثبيت الموقع على الشاشة الرئيسية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>تثبيت</span>
+        </button>
 
         <!-- Player Stats Quick Link -->
         <button class="nav-counter-btn" id="nav-stats-btn" title="View Player Stats Across All Games">
@@ -586,46 +597,6 @@
   <script src="js/modules/cookie-consent.js"></script>
   <!-- 6. Main App Orchestrator -->
   <script src="js/app.js"></script>
-<!-- زر تثبيت الموقع على الشاشة الرئيسية -->
-<button id="installBtn" style="display:none; position:fixed; bottom:18px; left:18px; z-index:9999; background:linear-gradient(135deg,#ff9800,#ff5722); color:#fff; border:none; border-radius:25px; padding:10px 16px; font-size:14px; font-weight:bold; box-shadow:0 4px 12px rgba(0,0,0,0.25); cursor:pointer;">
-  📲 تثبيت KOZO
-</button>
-
-<script>
-  // تسجيل Service Worker
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-
-  let deferredPrompt;
-  const installBtn = document.getElementById('installBtn');
-
-  // للأندرويد والكمبيوتر (Chrome / Edge)
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.style.display = 'block';
-  });
-
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') installBtn.style.display = 'none';
-      deferredPrompt = null;
-    } else {
-      // للآيفون (Safari)
-      alert('لتثبيت KOZO على الآيفون: اضغط على زر المشاركة (Share) بالأسفل ثم اختر "إضافة إلى الشاشة الرئيسية".');
-    }
-  });
-
-  // إظهار الزر لمستخدمي الآيفون إذا لم يكن الموقع مثبتاً
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-  if (isIOS && !isStandalone) {
-    installBtn.style.display = 'block';
-  }
-</script>
 
 </body>
 </html>
